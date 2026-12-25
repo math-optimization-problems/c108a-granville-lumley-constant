@@ -19,11 +19,13 @@ We split $p\# = Q_1 Q_2 Q_3$ into three pairwise coprime moduli corresponding to
 
 $$\frac{\varphi(Q_3)}{Q_3 (L + 1)} \sum_{\substack{1 \le t \le L \\ \gcd(t, Q_1) = 1}} \bigl(A_{Q_2}(t) + A_{Q_2}(L - t)\bigr),$$
 
-where $A_Q(x) = \#\{1 \le n \le x : \gcd(n, Q) = 1\}$. Dropping the thin boundary strips $t < \delta L$ and $t > (1 - \delta) L$, both $t$ and $L - t$ lie uniformly in $[p^{2 - \eta}, p^2]$, so each factor is bounded below by a band-coprime density:
+where $A_Q(x) = \#\{1 \le n \le x : \gcd(n, Q) = 1\}$. Dropping the thin boundary strips $t < \delta L$ and $t > (1 - \delta) L$, both $t$ and $L - t$ lie uniformly in $[p^{2 - \eta}, p^2]$.
 
-$$\liminf_{p \to \infty} \frac{M_{p\#}(p^2)}{\mu_{p\#}(p^2)} \ge G(2, \theta_1) \cdot G(2/\theta_1, \theta_2/\theta_1).$$
+In Lean, piecewise degree-10 rational polynomial certificates $R$ on $[0, 9]$ (18 half-integer pieces) and $W$ on $[1, 5]$ (8 half-integer pieces) satisfying the delay inequalities via exact integer Bernstein positivity checks give **direct uniform lower bounds on the smooth (`psiSmooth`), rough (`phiRough`), and band-coprime counting functions**, yielding an eventual lower bound for every target strictly below the product of the two certificate values `certBandG`:
 
-Here $G(u, \theta) = \theta^{-1}\bigl(\rho(u/\theta) + \int_1^u \rho((u-v)/\theta)\,\omega(v)\,dv\bigr)$ is bounded below by piecewise degree-10 rational polynomials $R \le \rho$ on $[0, 9]$ (18 half-integer pieces) and $W \le \omega$ on $[1, 5]$ (8 half-integer pieces) satisfying the Dickman and Buchstab delay inequalities pointwise via exact integer Bernstein positivity checks. Evaluating the exact rational integrals gives $G_R(2, 161/400) \cdot G_R(800/161, 137/400) \approx 1.081996348427 > 10819963 / 10000000$.
+$$\text{certBandG}(R, W, 2, 161/400) \cdot \text{certBandG}(R, W, 800/161, 137/400) \approx 1.081996348427 > \frac{10819963}{10000000}.$$
+
+As informal context outside the verified argument (neither Dickman's $\rho$ nor Buchstab's $\omega$ is defined in Lean), this direct proof is motivated by the classical asymptotic lower bound $\liminf_{p \to \infty} M_{p\#}(p^2)/\mu_{p\#}(p^2) \ge G(2, \theta_1) \cdot G(2/\theta_1, \theta_2/\theta_1)$ where $G(u, \theta) = \theta^{-1}\bigl(\rho(u/\theta) + \int_1^u \rho((u-v)/\theta)\,\omega(v)\,dv\bigr)$, with $R$ and $W$ serving as polynomial surrogates for $\rho$ and $\omega$.
 
 ## Proof Architecture
 
@@ -35,8 +37,8 @@ The package contains 13 `.lean` files; the proof uses 11 modules (excluding `Cha
 - `GranvilleLumley/PolyCertData.lean`: integer-scaled degree-10 polynomial tables for $R$ and $W$ with exact Bernstein positivity, continuity, and rational product checkers verified by `decide +kernel`.
 - `GranvilleLumley/PolyCert.lean`: constructs `certSmooth : SmoothCert` and `certRough : RoughCert` and proves `certBandG_prod_gt_target`.
 - `GranvilleLumley/SmoothRoughBase.lean`: basic smooth/rough counting identities (`psiSmooth`, `phiRough`, `bandProd`, Buchstab and band-coprime factorizations).
-- `GranvilleLumley/SmoothRoughAsymp.lean`: uniform Dickman lower bound `smooth_uniform_lower` on $[s_0, 9]$.
-- `GranvilleLumley/RoughAsymp.lean`: uniform Buchstab lower bound `rough_uniform_lower` on $[1 + \delta_0, 5]$, Abel-summation reciprocal sum `sum_inv_rough_ge`, and uniform band-coprime lower bound `band_coprime_uniform_lower`.
+- `GranvilleLumley/SmoothRoughAsymp.lean`: uniform lower bound `smooth_uniform_lower` on `psiSmooth` over $[s_0, 9]$ directly from the polynomial certificate $R$.
+- `GranvilleLumley/RoughAsymp.lean`: uniform lower bound `rough_uniform_lower` on `phiRough` over $[1 + \delta_0, 5]$ directly from the polynomial certificate $W$, Abel-summation reciprocal sum `sum_inv_rough_ge`, and uniform band-coprime lower bound `band_coprime_uniform_lower`.
 - `GranvilleLumley/TwoShiftMain.lean`: combines CRT averaging, Mertens band limits, and the two band-coprime bounds (`twoShift_eventually_ge`).
 - `GranvilleLumley.lean`: library root re-exporting all 9 submodules.
 - `Solution.lean`: proves `GranvilleLumley.c108a_lower_bound` (both the `EReal` `limsup` inequality and the explicit eventual bound for primes $p \ge P_0$).

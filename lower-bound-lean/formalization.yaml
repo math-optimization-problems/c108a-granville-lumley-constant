@@ -6,8 +6,12 @@ project:
   description: >-
     Lean 4.36.0 proof of C_108a >= 10819963 / 10000000 = 1.0819963 via
     relative-shift CRT averaging over two prime bands (anchoring X = 0 mod Q_1
-    and averaging over h in {0,...,L} with X + h = 0 mod Q_2) with rigorous
-    polynomial lower bounds for Dickman's rho and Buchstab's omega.
+    and averaging over h in {0,...,L} with X + h = 0 mod Q_2). Piecewise
+    degree-10 rational polynomial certificates give direct uniform lower bounds
+    on the smooth, rough, and band-coprime counting functions and yield an
+    eventual lower bound for every target strictly below the product of the two
+    certificate values (Dickman's rho and Buchstab's omega serve only as
+    informal motivation outside the verified argument).
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -107,9 +111,10 @@ automation:
       prompting_notes: >-
         Offline numerical optimization selected the two-band parameters
         theta_1 = 161/400, theta_2/theta_1 = 137/400 and constructed the
-        piecewise degree-10 rational polynomial certificates for rho and omega
-        outside Lean (search scripts not included). AI tools assisted with
-        drafting and revising the Lean 4.36.0 proof modules.
+        piecewise degree-10 rational polynomial surrogate certificates for the
+        smooth and rough counting functions outside Lean (search scripts not
+        included). AI tools assisted with drafting and revising the Lean 4.36.0
+        proof modules.
 
 fidelity:
   divergences: >-
