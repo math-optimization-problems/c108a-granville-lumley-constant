@@ -4,16 +4,10 @@ version: "v0.4"
 project:
   name: "A Lower Bound for the Granville-Lumley Constant C_108a"
   description: >-
-    We prove in Lean 4 that the Granville-Lumley primorial sieving constant
-    C_108a = c_+ = sigma^+(2) = limsup_{p -> infty} M_{p#}(p^2) / mu_{p#}(p^2)
-    (teorth/optimizationproblems entry 108a) satisfies
-    C_108a >= 10819963 / 10000000 = 1.0819963. Using an independent two-shift
-    disjoint-band Chinese Remainder Theorem averaging over the two prime bands
-    (p^{theta_1}, p] and (p^{theta_2}, p^{theta_1}] with theta_1 = 161/400 and
-    theta_2 / theta_1 = 137/400, together with piecewise degree-10 rational
-    polynomial lower-bound certificates for Dickman's function rho and
-    Buchstab's function omega, we establish the asymptotic product bound
-    G(2, theta_1) * G(2/theta_1, theta_2/theta_1) > 10819963 / 10000000.
+    Lean 4.36.0 proof of C_108a >= 10819963 / 10000000 = 1.0819963 via
+    relative-shift CRT averaging over two prime bands (anchoring X = 0 mod Q_1
+    and averaging over h in {0,...,L} with X + h = 0 mod Q_2) with rigorous
+    polynomial lower bounds for Dickman's rho and Buchstab's omega.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -47,7 +41,7 @@ sources:
     location: "Mathematics of Computation 55 (1990), no. 191, 129-141"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Establishes the value e^gamma * max_{v>=2} omega(v) = e^gamma * W(1) = 1.0101232..."
+    note: "Establishes the value e^gamma * max_{v>=2} omega(v) = 1.0101232... (using principal Lambert W_0(1) = 0.5671432...)."
   - title: "Primes in Short Intervals: Heuristics and Calculations"
     authors:
       - "Andrew Granville"
@@ -69,8 +63,9 @@ sources:
     note: >-
       Single-band CRT averaging gives the lower bound G(2, 0.402) = 1.0819722...
       (listed as 1.08197* on teorth/optimizationproblems). This formalization
-      adapts the CRT averaging method to independent two-shift disjoint-band
-      averaging over two bands to reach 10819963 / 10000000.
+      adapts the CRT averaging method by anchoring X = 0 mod Q_1 and averaging
+      over a relative shift h in {0,...,L} with X + h = 0 mod Q_2 to reach
+      10819963 / 10000000.
   - title: "Optimization Problems: Constant 108a (Granville-Lumley constant c_+)"
     contributors:
       - name: "Damek Davis"
@@ -120,11 +115,12 @@ fidelity:
   divergences: >-
     Challenge.lean defines C_108a in EReal as Filter.limsup along the prime
     filter primeAtTop = Filter.atTop inf Filter.principal {p : Nat | p.Prime},
-    with windowCoprimeCount counting integers n in [x, x + y] satisfying
-    Nat.Coprime n.natAbs N (equivalent to gcd(n, N) = 1 over Z). The theorem
-    also exports the explicit eventual lower bound for all primes p >= P_0.
-    The transfer of c_+ to primes in short intervals via Maier's matrix method
-    is not formalized here.
+    with windowCoprimeCount counting integers n in the closed interval [x, x + y]
+    satisfying Nat.Coprime n.natAbs N and mean (y + 1) * phi(N) / N (having the
+    same asymptotic ratio as half-open (x, x + y] and y * phi(N) / N as y = p^2
+    tends to infinity). The theorem also exports the explicit eventual lower
+    bound for all primes p >= P_0. The transfer of c_+ to primes in short
+    intervals via Maier's matrix method is not formalized here.
 
 review:
   status: "unreviewed"

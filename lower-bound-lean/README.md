@@ -10,16 +10,16 @@ For a prime $p$, let $N = p\# = \prod_{\ell \le p} \ell$, $M_N(y) = \max_{x \in 
 
 Prior lower bounds on $C_{108a}$ (snapshot as of 2026-12-25; on `teorth/optimizationproblems`, an asterisk `*` indicates limited independent verification under the tracker's conventions, and this formalization is likewise unreviewed):
 
-- **H. Maier (1985)** ([doi:10.1307/mmj/1029003189](https://doi.org/10.1307/mmj/1029003189)), **A. Y. Cheer & D. A. Goldston (1990)** ([doi:10.1090/s0025-5718-1990-1023043-8](https://doi.org/10.1090/s0025-5718-1990-1023043-8)), and **A. Granville & A. Lumley (2023)** ([doi:10.1080/10586458.2021.1927256](https://doi.org/10.1080/10586458.2021.1927256)): $C_{108a} \ge e^\gamma \max_{v \ge 2} \omega(v) = e^\gamma W(1) = 1.0101232\ldots$
+- **H. Maier (1985)** ([doi:10.1307/mmj/1029003189](https://doi.org/10.1307/mmj/1029003189)) showed $c_+ > 1$; **A. Y. Cheer & D. A. Goldston (1990)** ([doi:10.1090/s0025-5718-1990-1023043-8](https://doi.org/10.1090/s0025-5718-1990-1023043-8)) and **A. Granville & A. Lumley (2023)** ([doi:10.1080/10586458.2021.1927256](https://doi.org/10.1080/10586458.2021.1927256)) give $C_{108a} \ge e^\gamma \max_{v \ge 2} \omega(v) = e^\gamma \Omega = 1.0101232\ldots$, where $\Omega = W_0(1) = 0.5671432\ldots$ (principal Lambert $W_0$ branch).
 - **T. Hojka (2026)** ([doi:10.5281/zenodo.25523519](https://doi.org/10.5281/zenodo.25523519), Corollary 1.2(c)): single-band CRT averaging over multiples of the primes in $(p^\theta, p]$ yields $G(2, 0.402) = 1.0819722\ldots$ (listed as $1.08197^*$ on `constants/108a.md`; the single-band supremum over $\theta$ is $1.081972276\ldots$).
 
-## Method: Independent Two-Shift Disjoint-Band CRT Averaging
+## Method: Relative-Shift Disjoint-Band CRT Averaging
 
-We split $p\# = Q_1 Q_2 Q_3$ into three pairwise coprime moduli corresponding to the bands $(p^{\theta_1}, p]$, $(p^{\theta_2}, p^{\theta_1}]$, and $[2, p^{\theta_2}]$ with $\theta_1 = 161/400$ and $\theta_2 / \theta_1 = 137/400$. Rather than anchoring both bands at the same endpoint $X \equiv 0 \pmod{Q_1 Q_2}$, we average the coprime count in $[X, X + L]$ ($L = p^2$) over pairs of shifts $X \equiv -s_1 \pmod{Q_1}$ and $X \equiv -s_2 \pmod{Q_2}$ where $s_1 \in \{0, \ldots, L\}$ and $s_2 \in \{0, \ldots, L\}$ are chosen independently. By the Chinese Remainder Theorem, the average over all $(s_1, s_2)$ and $X \bmod Q_3$ equals
+We split $p\# = Q_1 Q_2 Q_3$ into three pairwise coprime moduli corresponding to the bands $(p^{\theta_1}, p]$, $(p^{\theta_2}, p^{\theta_1}]$, and $[2, p^{\theta_2}]$ with $\theta_1 = 161/400$ and $\theta_2 / \theta_1 = 137/400$. We anchor $X \equiv 0 \pmod{Q_1}$ and average the coprime count in $[X, X + L]$ ($L = p^2$) over a single relative shift $h \in \{0, \ldots, L\}$ with $X + h \equiv 0 \pmod{Q_2}$ and over $X \bmod Q_3$. By the Chinese Remainder Theorem, this average equals
 
 $$\frac{\varphi(Q_3)}{Q_3 (L + 1)} \sum_{\substack{1 \le t \le L \\ \gcd(t, Q_1) = 1}} \bigl(A_{Q_2}(t) + A_{Q_2}(L - t)\bigr),$$
 
-where $A_Q(x) = \#\{1 \le n \le x : \gcd(n, Q) = 1\}$. Dropping the thin boundary strips $t < \delta L$ and $t > (1 - \delta) L$, both $t$ and $L - t$ lie uniformly in $[p^{2 - \eta}, p^2]$, so each factor decouples cleanly into a band-coprime density bound:
+where $A_Q(x) = \#\{1 \le n \le x : \gcd(n, Q) = 1\}$. Dropping the thin boundary strips $t < \delta L$ and $t > (1 - \delta) L$, both $t$ and $L - t$ lie uniformly in $[p^{2 - \eta}, p^2]$, so each factor is bounded below by a band-coprime density:
 
 $$\liminf_{p \to \infty} \frac{M_{p\#}(p^2)}{\mu_{p\#}(p^2)} \ge G(2, \theta_1) \cdot G(2/\theta_1, \theta_2/\theta_1).$$
 
@@ -40,7 +40,7 @@ The package contains 13 `.lean` files; the proof uses 11 modules (excluding `Cha
 - `GranvilleLumley/TwoShiftMain.lean`: combines CRT averaging, Mertens band limits, and the two band-coprime bounds (`twoShift_eventually_ge`).
 - `GranvilleLumley.lean`: library root re-exporting all 9 submodules.
 - `Solution.lean`: proves `GranvilleLumley.c108a_lower_bound` (both the `EReal` `limsup` inequality and the explicit eventual bound for primes $p \ge P_0$).
-- `AxiomAudit.lean`: prints the axioms of `GranvilleLumley.c108a_lower_bound`.
+- `AxiomAudit.lean`: prints the axioms of `GranvilleLumley.c108a_lower_bound` (included in `defaultTargets`).
 
 Finite polynomial checks use `decide +kernel`; no `native_decide` is used.
 
@@ -62,7 +62,7 @@ lake build
 lake build AxiomAudit
 ```
 
-`SHA256SUMS.txt` covers all 18 files in `lower-bound-lean/` other than itself. Comparator configuration is provided in `comparator.json`.
+`SHA256SUMS.txt` covers all 19 files in `lower-bound-lean/` other than itself. Comparator configuration is provided in `comparator.json`.
 
 ## AI Assistance
 
