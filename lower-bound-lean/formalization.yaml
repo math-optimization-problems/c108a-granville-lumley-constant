@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Lower Bound for the Granville-Lumley Constant C_108a"
+  description: >-
+    We prove in Lean 4 that the Granville-Lumley primorial sieving constant
+    C_108a = c_+ = sigma^+(2) = limsup_{p -> infty} M_{p#}(p^2) / mu_{p#}(p^2)
+    (teorth/optimizationproblems entry 108a) satisfies
+    C_108a >= 10819963 / 10000000 = 1.0819963. Using an independent two-shift
+    disjoint-band Chinese Remainder Theorem averaging over the two prime bands
+    (p^{theta_1}, p] and (p^{theta_2}, p^{theta_1}] with theta_1 = 161/400 and
+    theta_2 / theta_1 = 137/400, together with piecewise degree-10 rational
+    polynomial lower-bound certificates for Dickman's function rho and
+    Buchstab's function omega, we establish the asymptotic product bound
+    G(2, theta_1) * G(2/theta_1, theta_2/theta_1) > 10819963 / 10000000.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N36"
+    - "11N25"
+    - "11N05"
+
+sources:
+  - title: "Primes in short intervals"
+    authors:
+      - "Helmut Maier"
+    id: "doi:10.1307/mmj/1029003189"
+    type: "paper"
+    location: "Michigan Mathematical Journal 32 (1985), no. 2, 221-225"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduces Maier's matrix method linking primorial sieved intervals to primes in short intervals."
+  - title: "A differential delay equation arising from the sieve of Eratosthenes"
+    authors:
+      - "A. Y. Cheer"
+      - "D. A. Goldston"
+    id: "doi:10.1090/s0025-5718-1990-1023043-8"
+    type: "paper"
+    location: "Mathematics of Computation 55 (1990), no. 191, 129-141"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes the value e^gamma * max_{v>=2} omega(v) = e^gamma * W(1) = 1.0101232..."
+  - title: "Primes in Short Intervals: Heuristics and Calculations"
+    authors:
+      - "Andrew Granville"
+      - "Allysa Lumley"
+    id: "doi:10.1080/10586458.2021.1927256"
+    type: "paper"
+    location: "Experimental Mathematics 32 (2023), no. 2, 378-404"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Defines the normalized primorial maximum sigma^+(u) and c_+ = sigma^+(2) (Sections 1.3-1.5, 2.2, 3.1)."
+  - title: "Sieved intervals with extreme counts and the critical points of Buchstab's function"
+    authors:
+      - "Tomasz Hojka"
+    id: "doi:10.5281/zenodo.25523519"
+    type: "paper"
+    location: "Preprint, version 2, 22 December 2026; Corollary 1.2(c)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Single-band CRT averaging gives the lower bound G(2, 0.402) = 1.0819722...
+      (listed as 1.08197* on teorth/optimizationproblems). This formalization
+      adapts the CRT averaging method to independent two-shift disjoint-band
+      averaging over two bands to reach 10819963 / 10000000.
+  - title: "Optimization Problems: Constant 108a (Granville-Lumley constant c_+)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/108a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/108a.md"
+    relationship: "background"
+    note: "Public problem table defining C_108a := c_+ = sigma^+(2) and tracking upper and lower bounds."
+
+status:
+  scope: >-
+    Proof of GranvilleLumley.c108a_lower_bound in Solution.lean on Mathlib
+    v4.36.0. The sorry_count of 0 excludes the intentional Comparator
+    placeholder in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "GranvilleLumley.c108a_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical optimization selected the two-band parameters
+        theta_1 = 161/400, theta_2/theta_1 = 137/400 and constructed the
+        piecewise degree-10 rational polynomial certificates for rho and omega
+        outside Lean (search scripts not included). AI tools assisted with
+        drafting and revising the Lean 4.36.0 proof modules.
+
+fidelity:
+  divergences: >-
+    Challenge.lean defines C_108a in EReal as Filter.limsup along the prime
+    filter primeAtTop = Filter.atTop inf Filter.principal {p : Nat | p.Prime},
+    with windowCoprimeCount counting integers n in [x, x + y] satisfying
+    Nat.Coprime n.natAbs N (equivalent to gcd(n, N) = 1 over Z). The theorem
+    also exports the explicit eventual lower bound for all primes p >= P_0.
+    The transfer of c_+ to primes in short intervals via Maier's matrix method
+    is not formalized here.
+
+review:
+  status: "unreviewed"
+  notes: "No independent referee report is included."
