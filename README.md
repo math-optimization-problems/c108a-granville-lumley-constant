@@ -7,6 +7,7 @@ $$C_{108a} = c_+ = \sigma^+(2) = \limsup_{p \to \infty} \frac{M_{p\#}(p^2)}{\mu_
 ## Contents
 
 - [`lower-bound-lean/`](lower-bound-lean/) — Lower bound $C_{108a} \ge 10819963 / 10000000 = 1.0819963$ (`GranvilleLumley.c108a_lower_bound`, Comparator config `lower-bound-lean/comparator.json`).
+- lower-bound-v2-lean/ — Refined two-band disjoint-CRT lower bound C_108a >= 54099837727421 / 50000000000000 = 1.08199675454842 in Lean 4.36.0 (GranvilleLumley.granville_lumley_c_plus_ge).
 
 See [`lower-bound-lean/README.md`](lower-bound-lean/README.md) for mathematical background, literature comparisons, proof architecture, scope, and verification instructions.
 

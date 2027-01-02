@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Lower Bound C_108a >= 1.08199675454842 for the Granville-Lumley Constant
+  description: >-
+    Formalizes the rational lower bound C_108a >= 54099837727421 / 50000000000000
+    (1.08199675454842) for c_+ = limsup_{p -> infty} M_{p#}(p^2) / mu_{p#}(p^2)
+    in Lean 4.36.0, adapting the two-band disjoint-CRT construction of
+    [Pin2026-108a] at rational parameters theta_1 = 1807/4491 and
+    theta_3 = 337909/2452086 via Volterra comparison and integer table checks.
+  authors:
+    - G. Du
+  responsible_maintainers:
+    - G. Du
+  license: CC-BY-NC-SA-4.0
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11N36
+    - 11N05
+sources:
+  - title: Two-Band Disjoint-CRT Lower Bound for the Granville-Lumley Constant (C_108a >= 54099837727/50000000000 = 1.08199675454)
+    authors:
+      - Ricardo Pinho
+    type: other
+    id: https://github.com/rpinho/c108a-granville-lumley/tree/b705ff9f725258c77a0d5bf8181d7712dcd837af
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Adapts the three-block / two-band disjoint-CRT prime partition
+      (P_0 = (p^{theta_1}, p], P_1 = (p^{theta_3}, p^{theta_1}], P_free = (0, p^{theta_3}])
+      introduced in [Pin2026-108a] (which evaluated at theta_1 = 10059/25000,
+      theta_3 = 689/5000 using Arb and mpmath.iv interval arithmetic). This
+      formalization refines the rational parameters to theta_1 = 1807/4491 and
+      theta_3 = 337909/2452086 and proves the analytic and numerical bound
+      in Lean 4.36.0 via elementary Volterra sub/super-solution comparison and
+      integer-scaled piecewise-polynomial defect tables.
+  - title: Sieved intervals with extreme counts and the critical points of Buchstab's function
+    authors:
+      - Tomasz Hojka
+    type: other
+    id: doi:10.5281/zenodo.25523519
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduced the prime-band CRT averaging method and band-density formula
+      yielding the single-band lower bound 1.08197* for C_108a.
+  - title: Two-Anchor Disjoint-CRT Lower Bound for the Granville-Lumley Constant (C_108a >= 108197291841/10^11 = 1.08197291841)
+    authors:
+      - Theo Coleman
+    type: other
+    id: https://github.com/c1theo/c108a-granville-lumley-certificate/tree/c1f52aa0649c7401c3074b73faaf47cb963d83ea
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduced the two-anchor disjoint-CRT sum-interchange construction
+      yielding 1.08197291841* for C_108a.
+  - title: "Primes in Short Intervals: Heuristics and Calculations"
+    authors:
+      - Andrew Granville
+      - Allysa Lumley
+    type: paper
+    id: doi:10.1080/10586458.2021.1927256
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Experimental Mathematics 32 (2023), 378-404 (arXiv:2009.05000). Defines
+      the normalised maximum sigma^+(u) and c_+ = sigma^+(2).
+  - title: A differential delay equation arising from the sieve of Eratosthenes
+    authors:
+      - A. Y. Cheer
+      - D. A. Goldston
+    type: paper
+    id: doi:10.1090/s0025-5718-1990-1023043-8
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Mathematics of Computation 55 (1990), no. 191, 129-141. Determines the
+      classical lower bound max_u e^gamma * omega(u) = 1.0101232... via Buchstab's function.
+  - title: Primes in short intervals
+    authors:
+      - Helmut Maier
+    type: paper
+    id: doi:10.1307/mmj/1029003189
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Michigan Mathematical Journal 32 (1985), no. 2, 221-225. Basis of the
+      classical matrix method lower bound for C_108a.
+  - title: Optimization Constants in Mathematics — Constant 108a (Granville-Lumley constant c_+)
+    contributors:
+      - name: Damek Davis
+        role: maintainer
+      - name: Paata Ivanisvili
+        role: maintainer
+      - name: Terence Tao
+        role: maintainer
+    type: other
+    id: https://teorth.github.io/optimizationproblems/constants/108a.html
+    relationship: background
+    author_endorsement: not-contacted
+    note: Problem statement and catalog of previously reported bounds for C_108a.
+related_formalizations:
+  - title: "A Lower Bound for the Granville-Lumley Constant (v1, 10819963/10000000 = 1.0819963)"
+    id: "https://github.com/math-optimization-problems/c108a-granville-lumley-constant/tree/9c777fa4dcdc265ada2fdcc0f7f55f1490429e90/lower-bound-lean"
+    relationship: supersedes
+    note: >-
+      Author's prior Lean 4.36.0 formalization (1.0819963) in
+      c108a-granville-lumley-constant. This v2 package refines the bound to
+      1.08199675454842 (published under lower-bound-v2-lean/ alongside the v1 registration PALOMAR-2027-01-01-000046).
+status:
+  scope: >-
+    Proves GranvilleLumley.granville_lumley_c_plus_ge in Solution.lean with zero
+    sorry across Solution.lean and all imported modules under GranvilleLumley/;
+    Challenge.lean retains one intentional sorry placeholder for Comparator
+    checking.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: GranvilleLumley.granville_lumley_c_plus_ge
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      prompting_notes: >-
+        AI assistance was used for rational parameter selection, offline
+        piecewise-polynomial Volterra table generation, Lean 4 formalization,
+        and tactic scripting.
+fidelity:
+  divergences: >-
+    Challenge.lean defines granvilleLumleyCPlus as the limsup over prime p via
+    Filter.atTop ⊓ Filter.principal {p : ℕ | p.Prime}, matching the prime-indexed
+    definition in constants/108a.md (whereas [GL2023] indexes by a real sieving
+    limit z, which gives the same limit; that equivalence is not formalized here).
+    Solution.lean proves an eventual lower bound for all sufficiently large natural
+    numbers p (hence also a liminf lower bound along primes) and transfers it to
+    the limsup using Selberg's upper bound for boundedness. The band-avoiding
+    asymptotic densities are bounded directly through elementary Volterra
+    sub/super-solution comparison against certified piecewise-polynomial tables
+    rather than via a separate formalization of Dickman's rho and Buchstab's omega.
+review:
+  status: unreviewed
+alignment:
+  namespace: GranvilleLumley
+  statements:
+    - source: Lower bound C_108a >= 54099837727421 / 50000000000000
+      lean: GranvilleLumley.granville_lumley_c_plus_ge
+      module: Solution
+      challenge_module: Challenge
+      status: proved
